@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+/* --- Color Palette --- */
+:root {
+  --primary-color: #f7a6b0; /* Soft Rose/Pastel Pink */
+  --secondary-color: #e0b0ff; /* Light Lavender */
+  --text-color: #333;
+  --text-color-dark: #333;
+  --text-color-light: #fff;
+  --light-text: #fff;
+  --background-color: #fff0f5; /* Blushing Bride (very soft pink) */
+  --accent-color: #ff69b4; /* Hot Pink/Heart accent */
+  --light-text: #fff;
+}
+
+/* --- Global Reset & Base Styles --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Georgia', serif; /* A classic, romantic font */
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  text-align: center;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif; /* A more elegant font for titles */
+  margin-bottom: 0.5em;
+  color: var(--accent-color);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Button Styling --- */
+.romantic-button {
+  background-color: var(--primary-color);
+  color: var(--light-text);
+  border: none;
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.romantic-button:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Photo Styling --- */
+.couple-photo {
+  max-width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.couple-photo:hover {
+  transform: scale(1.03);
+}

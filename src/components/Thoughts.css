@@ -1,0 +1,103 @@
+.thoughts-container {
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden; /* Important for the floating hearts */
+  min-height: calc(100vh - 80px); /* Makes sure it takes up most of the screen */
+  
+  /* Soft background image (Night Sky or Blurred Hearts) */
+  background: url('../assets/soft-bg.JPG') no-repeat center center/cover; /* Add your image! */
+  background-color: #2c3e50; /* Fallback night sky color */
+  color: var(--light-text);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.thoughts-heading {
+  font-size: 3rem;
+  color: var(--secondary-color);
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2; /* Keep heading above floating hearts */
+}
+
+.reasons-list {
+  list-style: none;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.15); /* Slightly less opaque white background */
+  backdrop-filter: blur(12px); /* The magic ingredient: creates the frosted glass look */
+  -webkit-backdrop-filter: blur(12px); /* For Safari browser support */
+  border-radius: 20px; /* Rounded corners */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle light border for definition */
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  position: relative;
+  z-index: 2;
+}
+
+.reason-item {
+  text-align: left;
+  font-size: 1.25rem;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease;
+  color: #f0f0f0; /* Use a very light gray/white for contrast against the background */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.reason-item:last-child {
+  border-bottom: none;
+}
+
+.reason-item:hover {
+  transform: translateX(10px);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transform: translateX(10px);
+}
+
+.bullet-point {
+  color: var(--primary-color);
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.personal-note {
+  margin-top: 20px;
+  font-style: italic;
+  font-weight: bold;
+}
+
+/* --- Floating Hearts Animation --- */
+
+.floating-heart {
+  position: absolute;
+  color: var(--primary-color); /* Use your theme's soft rose color */
+  opacity: 1;
+  pointer-events: none; /* Ignore clicks */
+  animation: floatUp 3s infinite linear;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 600px) {
+  .thoughts-heading {
+    font-size: 2.5rem;
+  }
+  .reason-item {
+    font-size: 1.1rem;
+  }
+}

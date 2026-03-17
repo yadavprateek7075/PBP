@@ -1,0 +1,75 @@
+/* src/components/Navbar.css */
+
+.navbar {
+  background-color: var(--background-color);
+  padding: 20px 20px;
+  box-shadow: none;
+  border-bottom: 1px solid var(--primary-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* --- New Flexbox Container for Logo and Links --- */
+.navbar-content {
+  display: flex;
+  justify-content: space-between; /* Pushes the logo to the left and links to the right */
+  align-items: center;
+  max-width: 1200px; /* Optional: Constrain width on very large screens */
+  margin: 0 auto;
+}
+
+/* --- Logo Styling --- */
+.nav-logo {
+  font-family: 'Playfair Display', serif; /* Use an elegant title font */
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--accent-color); /* Use a standout color */
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px; 
+}
+
+/* (The rest of the .nav-item and ::after styles remain the same from Option 2) */
+
+.nav-item {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.15rem;
+  padding: 5px 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent-color);
+  transition: width 0.3s ease-out;
+}
+
+.nav-item:hover {
+  color: var(--accent-color);
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* --- Mobile Responsiveness (Adjusted) --- */
+@media (max-width: 768px) {
+  .navbar-content {
+    flex-direction: column; /* Stacks logo above links on small screens */
+    gap: 15px;
+  }
+}

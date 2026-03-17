@@ -1,0 +1,204 @@
+/* src/components/Story.css */
+
+.story-container {
+  /* Adjusted padding for full-width gallery */
+  padding: 40px 0; 
+  position: relative; /* IMPORTANT: Allows positioning for the nav buttons */
+}
+
+.story-heading {
+  font-size: 3rem;
+  margin-bottom: 40px;
+}
+
+/* --- Horizontal Gallery Layout --- */
+.story-gallery {
+  display: flex; 
+  flex-direction: row; 
+  gap: 40px; 
+  
+  /* CHANGE: Use padding-right for horizontal padding, remove padding-left */
+  padding: 40px 20px 40px 0; 
+  
+  overflow-x: scroll; /* Allow mouse scroll for debugging/testing */
+  overflow-y: hidden; 
+  
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory; /* Keep this for clean card stops */
+  
+  /* Remove max-width/margin as the container spans full width */
+  max-width: none; 
+  margin: 0; /* Ensures smooth scroll animation when button is clicked */
+}
+
+/* Keyframe for the reveal effect */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-section {
+  flex: 0 0 80%; /* Cards take 80% of the screen width */
+  min-height: 600px; 
+  scroll-snap-align: center;
+  
+  padding: 30px;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  text-align: left;
+
+  opacity: 0; 
+  transform: translateY(50px); 
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.story-section:first-child {
+  /* This pads the first element on the left to center it initially */
+  margin-left: 50vw;
+  transform: translateX(-50%);
+}
+.story-section:last-child {
+  /* This pads the last element on the right to make it easy to scroll to */
+  margin-right: 50vw;
+  transform: translateX(-50%);
+}
+
+.story-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Alternate background for visual contrast */
+.story-section-alt {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+}
+
+.story-section h2 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* --- FIX: MEDIA WRAPPER FOR SCALING AND ALIGNMENT --- */
+.media-wrapper {
+    width: 100%;
+    min-height: 250px;
+    
+    margin: 15px 0;
+
+    display: flex; 
+    justify-content: center; /* Center media horizontally */
+    align-items: center;
+    
+    background-color: #f0f0f0; 
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Media Elements (IMG and VIDEO) */
+.story-photo,
+.story-gallery video {
+    width: 100%;
+    height: auto; 
+    
+    /* The Key Fix: Ensures the entire media fits without zooming/cropping */
+    object-fit: contain; 
+    
+    /* Cleanup: Reset styles */
+    max-height: 500px;
+    margin: 0; 
+    border-radius: 0;
+}
+/* ------------------------------------------------------------------ */
+
+
+.story-section p {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.romantic-quote {
+  margin-top: 60px;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  padding: 20px;
+  border-left: 5px solid var(--primary-color);
+}
+
+.music-toggle-button {
+  background-color: var(--accent-color);
+  color: var(--light-text);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.music-toggle-button:hover {
+  background-color: var(--primary-color);
+}
+
+/* --- Navigation Button Styling --- */
+.nav-button {
+  position: absolute;
+  top: 0; /* Align buttons to the top edge of the story-container */
+  height: 100%;
+  transform: none; /* Remove previous Y-centering transform */
+  z-index: 500;
+  background-color: rgba(255, 255, 255, 0.7);
+  color: var(--accent-color);
+  border: none;
+  padding: 15px 10px;
+  cursor: pointer;
+  font-size: 2rem;
+  font-weight: bold;
+  opacity: 0.8;
+  transition: opacity 0.3s ease, background-color 0.3s ease;
+  width: 50px;
+}
+
+.nav-button:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-button.left {
+  left: 0;
+  border-radius: 0 10px 10px 0;
+}
+
+.nav-button.right {
+  right: 0;
+  border-radius: 10px 0 0 10px;
+}
+
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 600px) {
+  .story-heading {
+    font-size: 2.2rem;
+  }
+  .story-section {
+    padding: 20px;
+    flex: 0 0 90vw; /* Take more screen width on mobile */
+    min-height: 400px;
+  }
+  .nav-button {
+    font-size: 1.5rem;
+    padding: 10px 5px;
+    width: 30px;
+  }
+}
